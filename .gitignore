@@ -1,0 +1,26 @@
+# dependencies
+/node_modules
+
+# Next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# local database, uploads and private files (never committed)
+/.data/
+
+# environment: only the template is committed
+.env
+.env.*
+!.env.example
+
+# test output
+/coverage/
+/playwright-report/
+/test-results/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log

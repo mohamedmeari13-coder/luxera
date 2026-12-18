@@ -1,0 +1,13 @@
+# Proposes library updates as pull requests (security fixes as soon as they are published),
+# so the checks above run on each one before anything is merged.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

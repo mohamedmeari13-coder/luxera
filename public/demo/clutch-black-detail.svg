@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="75 128.8 250 312.5" width="800" height="1000">
+<defs>
+<radialGradient id="g" cx="0.3" cy="0.2" r="1"><stop offset="0" stop-color="#fdfaf4"/><stop offset="1" stop-color="#e8dcc8"/></radialGradient>
+<linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e6c6"/><stop offset="0.35" stop-color="#c9a86a"/><stop offset="0.6" stop-color="#8e6b35"/><stop offset="0.85" stop-color="#d9bf8a"/><stop offset="1" stop-color="#9a7640"/></linearGradient>
+<linearGradient id="md" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8e6b35"/><stop offset="1" stop-color="#9a7640"/></linearGradient>
+<radialGradient id="p" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#f2ece2"/><stop offset="1" stop-color="#c9bca8"/></radialGradient>
+<filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect x="-400" y="-500" width="1200" height="1500" fill="url(#g)"/>
+<g transform="translate(200 285) scale(1) translate(-200 -285)">
+<ellipse cx="204" cy="392" rx="150" ry="13" fill="#16130f" opacity="0.13" filter="url(#b)"/>
+<linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a342e"/><stop offset="1" stop-color="#141210"/></linearGradient>
+<path d="M78 226C70 110 330 110 322 226" fill="none" stroke="url(#m)" stroke-width="3" stroke-dasharray="6 3"/>
+<rect x="70" y="222" width="260" height="156" rx="6" fill="url(#l)" stroke="#000000" stroke-opacity="0.35" stroke-width="1.2"/>
+<path d="M70 228q0-6 6-6h248q6 0 6 6v42l-130 34-130-34z" fill="#3a342e" stroke="#000000" stroke-opacity="0.45" stroke-width="1.2"/>
+<rect x="160" y="292" width="80" height="9" rx="4.5" fill="url(#m)"/>
+</g>
+</svg>

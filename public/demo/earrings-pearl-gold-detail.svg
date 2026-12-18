@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="55 62.5 300 375" width="800" height="1000">
+<defs>
+<radialGradient id="g" cx="0.3" cy="0.2" r="1"><stop offset="0" stop-color="#f1e8d9"/><stop offset="1" stop-color="#ddcdb3"/></radialGradient>
+<linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e6c6"/><stop offset="0.35" stop-color="#c9a86a"/><stop offset="0.6" stop-color="#8e6b35"/><stop offset="0.85" stop-color="#d9bf8a"/><stop offset="1" stop-color="#9a7640"/></linearGradient>
+<linearGradient id="md" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8e6b35"/><stop offset="1" stop-color="#9a7640"/></linearGradient>
+<radialGradient id="p" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#f2ece2"/><stop offset="1" stop-color="#c9bca8"/></radialGradient>
+<filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect x="-400" y="-500" width="1200" height="1500" fill="url(#g)"/>
+<g transform="translate(205 250) scale(1.2) translate(-205 -250)">
+<ellipse cx="165" cy="372" rx="52" ry="10" fill="#16130f" opacity="0.13" filter="url(#b)"/><ellipse cx="258" cy="356" rx="44" ry="9" fill="#16130f" opacity="0.13" filter="url(#b)"/>
+<g transform="translate(255 170) scale(0.86)">
+<path d="M0 0C0-42 42-50 44-16" fill="none" stroke="url(#m)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="0" cy="2" r="6" fill="url(#m)"/>
+<path d="M-12 10h24l-4 10h-16z" fill="url(#m)"/>
+<circle cx="0" cy="66" r="48" fill="url(#p)"/><ellipse cx="-14.4" cy="47.8" rx="12.5" ry="7.7" fill="#fff" opacity="0.75" transform="rotate(-30 -14.4 47.8)"/>
+</g>
+<g transform="translate(160 185) scale(1)">
+<path d="M0 0C0-42 42-50 44-16" fill="none" stroke="url(#m)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="0" cy="2" r="6" fill="url(#m)"/>
+<path d="M-12 10h24l-4 10h-16z" fill="url(#m)"/>
+<circle cx="0" cy="66" r="48" fill="url(#p)"/><ellipse cx="-14.4" cy="47.8" rx="12.5" ry="7.7" fill="#fff" opacity="0.75" transform="rotate(-30 -14.4 47.8)"/>
+</g>
+</g>
+</svg>

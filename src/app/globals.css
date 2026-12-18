@@ -1,0 +1,282 @@
+@import "tailwindcss";
+
+/*
+ * LUXÉRA design tokens. Rules and reasons are in docs/design-system.md.
+ * Contrast on the pearl page colour: onyx 17:1, taupe 5.5:1, gold ink 5.4:1, stroke 3.5:1.
+ * Champagne (2:1) is for hairlines, swatches and the foil only, never for text.
+ */
+@theme {
+  --color-pearl: #f7f3eb;
+  --color-ivory: #fbf8f2;
+  --color-sand: #e9ddc9;
+  --color-sand-deep: #d9c7aa;
+  --color-champagne: #c8a96e;
+  --color-champagne-light: #e8d6ae;
+  --color-gold-ink: #7f5e2a;
+  --color-onyx: #16130f;
+  --color-onyx-soft: #2b261f;
+  --color-taupe: #6a6155;
+  --color-stroke: #8a8072;
+  --color-line: #dcd1bf;
+  --color-garnet: #9a2a38;
+  --color-garnet-wash: #f6e7e6;
+  --color-emerald: #2d6a4f;
+  --color-emerald-wash: #e5efe8;
+  --color-topaz: #8a5a0e;
+  --color-topaz-wash: #f6ecd9;
+  --color-sapphire: #2b4a7b;
+  --color-sapphire-wash: #e6ebf3;
+
+  --font-display: var(--font-bellefair), "Times New Roman", serif;
+  --font-sans: var(--font-jost), "Segoe UI", system-ui, sans-serif;
+
+  /* A perfect-fourth scale from a 16px body. */
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.375rem;
+  --text-4xl: 3.125rem;
+  --text-5xl: 4.25rem;
+
+  --radius-control: 2px;
+  --ease-silk: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --container-page: 90rem;
+}
+
+/*
+ * Each script gets its own faces, chosen by the language of the element, so an English block inside
+ * an Arabic page (or the reverse) is set correctly. Arabic is never letter-spaced (it breaks the joins).
+ */
+:lang(en) {
+  --font-display: var(--font-bellefair), "Times New Roman", serif;
+  --font-sans: var(--font-jost), "Segoe UI", system-ui, sans-serif;
+}
+:lang(ar) {
+  --font-display: var(--font-markazi), var(--font-bellefair), serif;
+  --font-sans:
+    var(--font-readex), var(--font-jost), "Segoe UI", system-ui, sans-serif;
+}
+:lang(he) {
+  --font-display: var(--font-bellefair), "David", serif;
+  --font-sans:
+    var(--font-assistant), var(--font-jost), "Segoe UI", system-ui, sans-serif;
+}
+@layer base {
+  /* A block in another language takes that language's text face; utilities still win. */
+  [lang]:not(html) {
+    font-family: var(--font-sans);
+  }
+  html {
+    background: var(--color-pearl);
+    color: var(--color-onyx);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  html[lang="ar"] body {
+    line-height: 1.8;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  html[lang="ar"] :is(h1, h2, h3, h4) {
+    line-height: 1.35;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-champagne-light);
+    color: var(--color-onyx);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold-ink);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Latin-only tracking: switched off wherever the text is Arabic. */
+  .tracked {
+    letter-spacing: 0.14em;
+  }
+  :lang(ar) .tracked,
+  .tracked:lang(ar) {
+    letter-spacing: 0;
+  }
+
+  /* Champagne foil, like a hot-foil stamp on a jewellery box. Used for the wordmark only. */
+  .foil {
+    background-image: linear-gradient(
+      100deg,
+      #9a7640 0%,
+      #b48e52 20%,
+      #c9a86a 36%,
+      #e6d2a6 46%,
+      #f3e6c6 52%,
+      #e0c890 58%,
+      #b48e52 68%,
+      #8e6b35 84%,
+      #a8854c 100%
+    );
+    /* At rest the window shows the middle of the gradient: soft light over the É. */
+    background-size: 250% 100%;
+    background-position: 50% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* The one unprompted motion on the site: light crossing the foil once, on the home page. */
+  .foil-sweep {
+    animation: foil-sweep 2.6s var(--ease-silk) 0.25s both;
+  }
+  @keyframes foil-sweep {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: 50% 0;
+    }
+  }
+  @media (forced-colors: active) {
+    .foil {
+      background: none;
+      color: CanvasText;
+    }
+  }
+
+  /* The accent of LUXÉRA's É is a cut gem rather than a stroke. */
+  .facet-e {
+    position: relative;
+    display: inline-block;
+  }
+  .facet-e::before {
+    content: "";
+    position: absolute;
+    left: calc(50% - 0.5 * var(--wordmark-tracking, 0em) + 0.04em);
+    top: -0.035em;
+    width: 0.14em;
+    height: 0.14em;
+    transform: translateX(-50%) rotate(45deg) skew(-8deg, -8deg);
+    background: linear-gradient(135deg, #f3e6c6 0%, #c9a86a 45%, #8e6b35 100%);
+  }
+  @media (forced-colors: active) {
+    .facet-e::before {
+      background: CanvasText;
+    }
+  }
+
+  /*
+   * Hallmark: the stamped cartouche jewellers strike into metal. Here it states a fact about the
+   * piece (purity: 925, 18K), never decoration.
+   */
+  .hallmark {
+    --cut: 0.42em;
+    display: inline-block;
+    padding: 1px;
+    background: currentColor;
+    color: var(--color-gold-ink);
+    clip-path: polygon(
+      var(--cut) 0,
+      calc(100% - var(--cut)) 0,
+      100% var(--cut),
+      100% calc(100% - var(--cut)),
+      calc(100% - var(--cut)) 100%,
+      var(--cut) 100%,
+      0 calc(100% - var(--cut)),
+      0 var(--cut)
+    );
+    line-height: 1;
+  }
+  .hallmark > span {
+    --cut-inner: calc(var(--cut) - 0.5px);
+    display: block;
+    padding: 0.38em 0.62em 0.34em;
+    background: var(--hallmark-ground, var(--color-pearl));
+    color: var(--color-gold-ink);
+    font-family: var(--font-jost), sans-serif;
+    font-size: var(--text-2xs);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    clip-path: polygon(
+      var(--cut-inner) 0,
+      calc(100% - var(--cut-inner)) 0,
+      100% var(--cut-inner),
+      100% calc(100% - var(--cut-inner)),
+      calc(100% - var(--cut-inner)) 100%,
+      var(--cut-inner) 100%,
+      0 calc(100% - var(--cut-inner)),
+      0 var(--cut-inner)
+    );
+  }
+
+  /* A hairline in champagne: the only ornament used to separate sections. */
+  .rule-champagne {
+    height: 1px;
+    border: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-champagne) 18%,
+      var(--color-champagne) 82%,
+      transparent
+    );
+  }
+
+  .page-gutter {
+    padding-inline: clamp(1.25rem, 5vw, 5rem);
+  }
+
+  .sr-only-focusable:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* Order papers print on A4 with even margins; the on-screen toolbar is hidden by print:hidden. */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+}
+
+/* Review stars: the chosen star and every one before it are filled (the markup runs 5 → 1). */
+.star-picker label:has(input:checked) .star,
+.star-picker label:has(input:checked) ~ label .star,
+.star-picker:not(:has(input:checked)) label:hover .star,
+.star-picker:not(:has(input:checked)) label:hover ~ label .star {
+  color: var(--color-gold-ink);
+}

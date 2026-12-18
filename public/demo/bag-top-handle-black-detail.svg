@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="75 143.8 250 312.5" width="800" height="1000">
+<defs>
+<radialGradient id="g" cx="0.3" cy="0.2" r="1"><stop offset="0" stop-color="#fdfaf4"/><stop offset="1" stop-color="#e8dcc8"/></radialGradient>
+<linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e6c6"/><stop offset="0.35" stop-color="#c9a86a"/><stop offset="0.6" stop-color="#8e6b35"/><stop offset="0.85" stop-color="#d9bf8a"/><stop offset="1" stop-color="#9a7640"/></linearGradient>
+<linearGradient id="md" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8e6b35"/><stop offset="1" stop-color="#9a7640"/></linearGradient>
+<radialGradient id="p" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#f2ece2"/><stop offset="1" stop-color="#c9bca8"/></radialGradient>
+<filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect x="-400" y="-500" width="1200" height="1500" fill="url(#g)"/>
+<g transform="translate(200 300) scale(1) translate(-200 -300)">
+<ellipse cx="204" cy="440" rx="140" ry="14" fill="#16130f" opacity="0.13" filter="url(#b)"/>
+<linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a342e"/><stop offset="1" stop-color="#141210"/></linearGradient>
+<path d="M138 232C138 128 262 128 262 232" fill="none" stroke="#141210" stroke-width="12" stroke-linecap="round"/>
+<path d="M95 232h210l20 186q0 12-12 12H87q-12 0-12-12z" fill="url(#l)" stroke="#000000" stroke-opacity="0.35" stroke-width="1.2"/>
+<path d="M95 232h210l-4 88q-101 30-202 0z" fill="#3a342e" stroke="#000000" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M101 316q99 27 198 0" fill="none" stroke="#fff" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="138" cy="232" r="8" fill="none" stroke="url(#m)" stroke-width="3.5"/>
+<circle cx="262" cy="232" r="8" fill="none" stroke="url(#m)" stroke-width="3.5"/>
+<rect x="182" y="318" width="36" height="24" rx="4" fill="url(#m)"/>
+<circle cx="200" cy="330" r="6" fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="1.5"/>
+</g>
+</svg>
