@@ -27,7 +27,7 @@
     "load-test": "tsx scripts/load-test.ts"
   },
   "dependencies": {
-    "@electric-sql/pglite": "0.6.3",
+    "@electric-sql/pglite": "0.6.4",
     "drizzle-orm": "0.45.4",
     "next": "16.5.3",
     "nodemailer": "10.6.7",
